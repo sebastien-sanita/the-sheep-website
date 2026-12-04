@@ -6,6 +6,7 @@ const footerSections = [
   {
     title: "Produit",
     links: [
+      { label: "Application The Sheep", href: "/application/" },
       { label: "Fonctionnalit\és", href: "/fonctionnalites" },
       { label: "Tarifs", href: "/tarifs" },
       { label: "Blog", href: "/blog" },
@@ -25,8 +26,8 @@ const footerSections = [
     title: "L\égal",
     links: [
       { label: "Mentions l\égales", href: "/mentions-legales" },
-      { label: "Politique de confidentialit\é", href: "/politique-de-confidentialite" },
-      { label: "CGU/CGV", href: "/conditions-generales" },
+      { label: "Politique de confidentialit\é", href: "/politique-de-confidentialite/" },
+      { label: "CGU", href: "/conditions-generales/" },
     ],
   },
 ];

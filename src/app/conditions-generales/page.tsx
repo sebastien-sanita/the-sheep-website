@@ -1,10 +1,36 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
 import { Header, Footer } from "@/components/layout";
 
+// Conditions générales d'utilisation du site the-sheep.fr et de l'application The Sheep. Adresse déclarée sur l'écran
+// d'autorisation Google : https://the-sheep.fr/conditions-generales/
+
 export const metadata = {
-  title: "Conditions générales - The Sheep",
+  title: "Conditions générales d'utilisation",
   description:
-    "Conditions générales d'utilisation et de vente de The Sheep, plateforme de gestion publicitaire.",
+    "Conditions générales d'utilisation de l'application The Sheep (module Google Sheets, serveur, connecteur Claude) et du site the-sheep.fr.",
+  alternates: { canonical: "https://the-sheep.fr/conditions-generales/" },
 };
+
+const CONTACT = "contact@meta-advertising.io";
+const linkClass = "text-primary-600 hover:underline";
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mb-10">
+      <h2 className="mb-4 text-2xl font-semibold text-gray-900">{title}</h2>
+      <div className="space-y-4 leading-relaxed text-gray-600">{children}</div>
+    </section>
+  );
+}
+
+function Mail() {
+  return (
+    <a href={`mailto:${CONTACT}`} className={linkClass}>
+      {CONTACT}
+    </a>
+  );
+}
 
 export default function ConditionsGenerales() {
   return (
@@ -12,537 +38,255 @@ export default function ConditionsGenerales() {
       <Header />
       <main className="pb-20 pt-32">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          {/* Page title */}
-          <h1 className="mb-4 text-4xl font-bold tracking-tight text-gray-900">
-            Conditions générales d&apos;utilisation et de vente
-          </h1>
-          <p className="mb-12 text-sm text-gray-400">
-            Dernière mise à jour : janvier 2025
+          <h1 className="mb-4 text-4xl font-bold tracking-tight text-gray-900">Conditions générales d&apos;utilisation</h1>
+          <p className="mb-2 text-sm text-gray-400">Dernière mise à jour : 4 décembre 2026</p>
+          <p className="mb-12 text-sm">
+            <Link href="/application/" className={linkClass}>
+              Application The Sheep
+            </Link>
+            {" · "}
+            <Link href="/politique-de-confidentialite/" className={linkClass}>
+              Politique de confidentialité
+            </Link>
+            {" · "}
+            <a href="#english" className={linkClass}>
+              English version
+            </a>
           </p>
 
-          {/* 1. Objet */}
-          <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-              1. Objet
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
-              <p>
-                Les présentes Conditions Générales d&apos;Utilisation et de
-                Vente (ci-après &laquo; CGU/CGV &raquo;) régissent
-                l&apos;utilisation de la plateforme The Sheep, service SaaS
-                (Software as a Service) de gestion publicitaire édité par
-                Meta-Advertising, accessible à l&apos;adresse the-sheep.fr.
-              </p>
-              <p>
-                The Sheep est une plateforme qui permet aux professionnels du
-                marketing et aux agences de centraliser la gestion de leurs
-                campagnes publicitaires Meta (Facebook, Instagram) et Google
-                Ads depuis une interface unifiée.
-              </p>
-              <p>
-                L&apos;inscription et l&apos;utilisation de la plateforme
-                impliquent l&apos;acceptation pleine et entière des présentes
-                conditions.
-              </p>
-            </div>
-          </section>
+          <Section title="1. Objet">
+            <p>
+              Les présentes conditions régissent l&apos;utilisation de l&apos;application The Sheep (le module
+              complémentaire Google Sheets « The Sheep », le serveur The Sheep et le connecteur pour Claude « The Sheep
+              Metrics », ensemble « le Service ») et du site the-sheep.fr. Le Service est édité par Meta-Advertising, SAS,
+              SIREN 909 524 688, 48 Chemin du Roucas Blanc, 13007 Marseille, France (« l&apos;Éditeur »).
+            </p>
+            <p>
+              Le Service importe dans les classeurs Google Sheets de l&apos;utilisateur les statistiques de ses comptes
+              publicitaires et d&apos;audience (Google Ads, Google Analytics 4, Meta Ads, Instagram, LinkedIn Ads, TikTok
+              Ads, Pinterest Ads, ChatGPT Ads), les rafraîchit, les envoie par e-mail et déclenche des alertes, selon les
+              réglages de l&apos;utilisateur. Utiliser le Service vaut acceptation des présentes conditions.
+            </p>
+          </Section>
 
-          {/* 2. Définitions */}
-          <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-              2. Définitions
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
+          <Section title="2. Accès au Service">
+            <p>
+              L&apos;accès est réservé aux utilisateurs invités par l&apos;Éditeur : chaque adresse doit être autorisée.
+              L&apos;utilisateur installe le module dans Google Sheets et s&apos;identifie avec son compte Google.
+              D&apos;éventuelles conditions financières font l&apos;objet d&apos;un accord distinct avec l&apos;Éditeur.
+            </p>
+          </Section>
+
+          <Section title="3. Comptes et connexions de l'utilisateur">
+            <p>
+              L&apos;utilisateur connecte lui-même ses comptes (Google, Facebook, LinkedIn, TikTok, Pinterest, clé OpenAI
+              Ads). Il garantit avoir le droit d&apos;accéder aux comptes publicitaires, propriétés et classeurs qu&apos;il
+              utilise avec le Service, et d&apos;envoyer les e-mails qu&apos;il programme aux destinataires qu&apos;il
+              choisit. Il est responsable de la confidentialité de ses comptes et prévient l&apos;Éditeur sans délai de
+              tout usage non autorisé. Il peut supprimer une connexion à tout moment dans le volet The Sheep et révoquer
+              l&apos;accès sur la page prévue par chaque plateforme.
+            </p>
+          </Section>
+
+          <Section title="4. Usage acceptable">
+            <p>L&apos;utilisateur s&apos;engage à ne pas :</p>
+            <ul className="ml-6 list-disc space-y-2">
+              <li>utiliser le Service pour accéder à des données qu&apos;il n&apos;est pas autorisé à consulter ;</li>
+              <li>envoyer par le Service des e-mails non sollicités ou à des destinataires qui ne les ont pas acceptés ;</li>
+              <li>
+                contourner les limites du Service ou des plateformes, perturber leur fonctionnement, ou tenter
+                d&apos;accéder aux données d&apos;autres utilisateurs ;
+              </li>
+              <li>utiliser le Service en violation de la loi ou des conditions des plateformes connectées.</li>
+            </ul>
+          </Section>
+
+          <Section title="5. Données">
+            <p>
+              L&apos;utilisateur reste propriétaire de ses données, de ses comptes et de ses classeurs. Le Service ne
+              traite les données que pour fournir ses fonctions, comme décrit dans la{" "}
+              <Link href="/politique-de-confidentialite/" className={linkClass}>
+                politique de confidentialité
+              </Link>
+              , qui fait partie des présentes conditions. L&apos;utilisation des données reçues des API Google respecte la
+              Google API Services User Data Policy, y compris les exigences « Limited Use ».
+            </p>
+          </Section>
+
+          <Section title="6. Services tiers">
+            <p>
+              Le Service s&apos;appuie sur des services tiers (Google, Meta, LinkedIn, TikTok, Pinterest, OpenAI, Slack,
+              Anthropic) régis par leurs propres conditions, que l&apos;utilisateur s&apos;engage à respecter.
+              L&apos;Éditeur n&apos;est pas responsable de leur disponibilité, des données qu&apos;ils renvoient ni de
+              leurs changements, qui peuvent rendre une fonction du Service indisponible.
+            </p>
+          </Section>
+
+          <Section title="7. Disponibilité">
+            <p>
+              Le Service est fourni « en l&apos;état », sans garantie de disponibilité continue ni d&apos;absence
+              d&apos;erreur. L&apos;Éditeur peut le faire évoluer, l&apos;interrompre pour maintenance ou en retirer une
+              fonction. L&apos;utilisateur vérifie les chiffres importants avant de les utiliser pour une décision.
+            </p>
+          </Section>
+
+          <Section title="8. Responsabilité">
+            <p>
+              Dans la limite permise par la loi, l&apos;Éditeur n&apos;est pas responsable des dommages indirects (perte de
+              chiffre d&apos;affaires, de données ou d&apos;opportunité) résultant de l&apos;utilisation du Service. Sa
+              responsabilité ne peut excéder les sommes éventuellement versées par l&apos;utilisateur au titre du Service
+              au cours des douze derniers mois.
+            </p>
+          </Section>
+
+          <Section title="9. Suspension et fin">
+            <p>
+              L&apos;utilisateur peut cesser d&apos;utiliser le Service à tout moment et demander l&apos;effacement de ses
+              données à <Mail />. L&apos;Éditeur peut suspendre ou retirer un accès en cas de manquement aux présentes
+              conditions, de risque pour la sécurité, ou à la fin de la relation avec l&apos;utilisateur. À la fin de
+              l&apos;accès, les connexions de l&apos;utilisateur sont supprimées.
+            </p>
+          </Section>
+
+          <Section title="10. Propriété intellectuelle">
+            <p>
+              Le Service, son code, ses textes, son nom et son logo appartiennent à l&apos;Éditeur. L&apos;utilisateur
+              reçoit un droit d&apos;utilisation personnel, non exclusif et non cessible, pour la durée de son accès.
+            </p>
+          </Section>
+
+          <Section title="11. Modification des conditions">
+            <p>
+              L&apos;Éditeur peut modifier les présentes conditions ; la date de mise à jour figure en haut de page.
+              Continuer à utiliser le Service après une modification vaut acceptation.
+            </p>
+          </Section>
+
+          <Section title="12. Droit applicable et contact">
+            <p>
+              Les présentes conditions sont régies par le droit français. À défaut d&apos;accord amiable, tout litige
+              relève des tribunaux de Marseille. Contact : <Mail />.
+            </p>
+          </Section>
+
+          {/* English version */}
+          <div id="english" className="scroll-mt-28 border-t border-gray-200 pt-12">
+            <h2 className="mb-2 text-3xl font-bold tracking-tight text-gray-900">Terms of service — English version</h2>
+            <p className="mb-12 text-sm text-gray-400">Last updated: December 4, 2026</p>
+
+            <Section title="1. Purpose">
+              <p>
+                These terms govern the use of The Sheep application (the &quot;The Sheep&quot; Google Sheets add-on, The
+                Sheep&apos;s server and the &quot;The Sheep Metrics&quot; connector for Claude, together &quot;the
+                Service&quot;) and of the the-sheep.fr website. The Service is published by Meta-Advertising, SAS (French
+                simplified joint-stock company), SIREN 909 524 688, 48 Chemin du Roucas Blanc, 13007 Marseille, France
+                (&quot;the Publisher&quot;).
+              </p>
+              <p>
+                The Service imports into the user&apos;s Google Sheets spreadsheets the statistics of their advertising
+                and audience accounts (Google Ads, Google Analytics 4, Meta Ads, Instagram, LinkedIn Ads, TikTok Ads,
+                Pinterest Ads, ChatGPT Ads), refreshes them, e-mails them and triggers alerts, as set by the user. Using
+                the Service means accepting these terms.
+              </p>
+            </Section>
+
+            <Section title="2. Access to the Service">
+              <p>
+                Access is restricted to users invited by the Publisher: each address must be allowed. The user installs
+                the add-on in Google Sheets and signs in with their Google account. Any financial terms are covered by a
+                separate agreement with the Publisher.
+              </p>
+            </Section>
+
+            <Section title="3. User accounts and connections">
+              <p>
+                The user connects their own accounts (Google, Facebook, LinkedIn, TikTok, Pinterest, OpenAI Ads key). They
+                warrant that they have the right to access the ad accounts, properties and spreadsheets they use with the
+                Service, and to send the e-mails they schedule to the recipients they choose. They keep their accounts
+                confidential and notify the Publisher without delay of any unauthorised use. They can delete a connection
+                at any time in The Sheep&apos;s sidebar and revoke access on each platform&apos;s dedicated page.
+              </p>
+            </Section>
+
+            <Section title="4. Acceptable use">
+              <p>The user agrees not to:</p>
               <ul className="ml-6 list-disc space-y-2">
+                <li>use the Service to access data they are not allowed to see;</li>
+                <li>send unsolicited e-mails through the Service, or e-mails to recipients who did not agree to them;</li>
                 <li>
-                  <span className="font-medium text-gray-800">
-                    &laquo; Éditeur &raquo; :
-                  </span>{" "}
-                  désigne Meta-Advertising, société éditrice de la plateforme
-                  The Sheep.
+                  bypass the limits of the Service or of the platforms, disrupt their operation, or try to access other
+                  users&apos; data;
                 </li>
-                <li>
-                  <span className="font-medium text-gray-800">
-                    &laquo; Utilisateur &raquo; :
-                  </span>{" "}
-                  désigne toute personne physique ou morale ayant créé un
-                  compte sur la plateforme The Sheep.
-                </li>
-                <li>
-                  <span className="font-medium text-gray-800">
-                    &laquo; Service &raquo; :
-                  </span>{" "}
-                  désigne l&apos;ensemble des fonctionnalités proposées par
-                  la plateforme The Sheep.
-                </li>
-                <li>
-                  <span className="font-medium text-gray-800">
-                    &laquo; Plateforme &raquo; :
-                  </span>{" "}
-                  désigne le site web the-sheep.fr et l&apos;application
-                  associée.
-                </li>
-                <li>
-                  <span className="font-medium text-gray-800">
-                    &laquo; Abonnement &raquo; :
-                  </span>{" "}
-                  désigne la souscription à un plan tarifaire donnant accès
-                  au Service.
-                </li>
-                <li>
-                  <span className="font-medium text-gray-800">
-                    &laquo; Contenu &raquo; :
-                  </span>{" "}
-                  désigne toute donnée, texte, image ou information
-                  transmise par l&apos;Utilisateur ou générée via la
-                  Plateforme.
-                </li>
+                <li>use the Service in breach of the law or of the connected platforms&apos; terms.</li>
               </ul>
-            </div>
-          </section>
+            </Section>
 
-          {/* 3. Accès au service */}
-          <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-              3. Accès au service
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
+            <Section title="5. Data">
               <p>
-                L&apos;accès au Service nécessite la création d&apos;un
-                compte utilisateur. L&apos;inscription est ouverte à toute
-                personne physique majeure ou personne morale légalement
-                constituée.
+                The user remains the owner of their data, accounts and spreadsheets. The Service only processes data to
+                provide its features, as described in the{" "}
+                <Link href="/politique-de-confidentialite/#english" className={linkClass}>
+                  privacy policy
+                </Link>
+                , which is part of these terms. The use of data received from Google APIs adheres to the Google API
+                Services User Data Policy, including the Limited Use requirements.
               </p>
-              <p>
-                L&apos;Utilisateur s&apos;engage à fournir des informations
-                exactes, complètes et à jour lors de son inscription, et à
-                les maintenir actualisées.
-              </p>
-              <p>
-                Les identifiants de connexion sont personnels et
-                confidentiels. L&apos;Utilisateur est seul responsable de la
-                préservation de la confidentialité de ses identifiants et de
-                toute activité effectuée sous son compte. En cas de
-                suspicion d&apos;utilisation non autorisée, l&apos;Utilisateur
-                doit en informer immédiatement Meta-Advertising.
-              </p>
-            </div>
-          </section>
+            </Section>
 
-          {/* 4. Description du service */}
-          <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-              4. Description du service
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
+            <Section title="6. Third-party services">
               <p>
-                The Sheep propose une suite d&apos;outils de gestion
-                publicitaire dont les fonctionnalités varient selon le plan
-                souscrit :
+                The Service relies on third-party services (Google, Meta, LinkedIn, TikTok, Pinterest, OpenAI, Slack,
+                Anthropic) governed by their own terms, which the user agrees to follow. The Publisher is not responsible
+                for their availability, the data they return or their changes, which may make a feature of the Service
+                unavailable.
               </p>
-              <ul className="ml-6 list-disc space-y-2">
-                <li>
-                  Tableau de bord centralisé pour le suivi des campagnes Meta
-                  et Google Ads.
-                </li>
-                <li>
-                  Création, modification et optimisation des campagnes
-                  publicitaires.
-                </li>
-                <li>
-                  Rapports de performance détaillés et exportables.
-                </li>
-                <li>
-                  Gestion des audiences et du ciblage publicitaire.
-                </li>
-                <li>
-                  Outils d&apos;analyse et de recommandations basés sur les
-                  données.
-                </li>
-                <li>
-                  Gestion multi-comptes pour les agences (selon le plan
-                  souscrit).
-                </li>
-              </ul>
-              <p>
-                Les fonctionnalités détaillées de chaque plan sont décrites
-                sur la page Tarifs du site the-sheep.fr.
-              </p>
-            </div>
-          </section>
+            </Section>
 
-          {/* 5. Obligations de l'utilisateur */}
-          <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-              5. Obligations de l&apos;utilisateur
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
-              <p>L&apos;Utilisateur s&apos;engage à :</p>
-              <ul className="ml-6 list-disc space-y-2">
-                <li>
-                  Utiliser le Service conformément à sa destination et aux
-                  présentes CGU/CGV.
-                </li>
-                <li>
-                  Respecter les lois et réglementations en vigueur,
-                  notamment en matière de publicité et de protection des
-                  données personnelles.
-                </li>
-                <li>
-                  Ne pas tenter de décompiler, désassembler ou procéder à
-                  toute forme de rétro-ingénierie (reverse engineering) du
-                  Service.
-                </li>
-                <li>
-                  Ne pas utiliser le Service à des fins illicites,
-                  frauduleuses ou portant atteinte aux droits des tiers.
-                </li>
-                <li>
-                  Ne pas surcharger volontairement l&apos;infrastructure
-                  technique de la Plateforme.
-                </li>
-                <li>
-                  Être seul responsable du contenu qu&apos;il publie ou
-                  diffuse via les campagnes publicitaires gérées sur la
-                  Plateforme.
-                </li>
-              </ul>
-            </div>
-          </section>
+            <Section title="7. Availability">
+              <p>
+                The Service is provided &quot;as is&quot;, with no guarantee of continuous availability or of being
+                error-free. The Publisher may change it, interrupt it for maintenance or remove a feature. The user checks
+                important figures before relying on them for a decision.
+              </p>
+            </Section>
 
-          {/* 6. Obligations de l'éditeur */}
-          <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-              6. Obligations de l&apos;éditeur
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
-              <p>Meta-Advertising s&apos;engage à :</p>
-              <ul className="ml-6 list-disc space-y-2">
-                <li>
-                  Fournir le Service conformément aux présentes conditions et
-                  au plan souscrit par l&apos;Utilisateur.
-                </li>
-                <li>
-                  Assurer une disponibilité de la Plateforme de 99,9 % pour
-                  les utilisateurs du plan Agence (hors périodes de
-                  maintenance programmée).
-                </li>
-                <li>
-                  Effectuer les opérations de maintenance nécessaires au bon
-                  fonctionnement du Service, en informant les utilisateurs
-                  dans un délai raisonnable en cas de maintenance
-                  programmée.
-                </li>
-                <li>
-                  Assurer un support technique par e-mail, avec des délais
-                  de réponse adaptés au plan souscrit.
-                </li>
-                <li>
-                  Mettre en oeuvre les mesures de sécurité raisonnables pour
-                  protéger les données de l&apos;Utilisateur.
-                </li>
-              </ul>
-            </div>
-          </section>
+            <Section title="8. Liability">
+              <p>
+                To the extent permitted by law, the Publisher is not liable for indirect damages (loss of revenue, data or
+                opportunity) resulting from the use of the Service. Its liability cannot exceed the amounts, if any, paid
+                by the user for the Service over the last twelve months.
+              </p>
+            </Section>
 
-          {/* 7. Tarifs et paiement */}
-          <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-              7. Tarifs et paiement
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
+            <Section title="9. Suspension and termination">
               <p>
-                L&apos;utilisation du Service est soumise au paiement
-                d&apos;un abonnement selon le plan tarifaire choisi par
-                l&apos;Utilisateur. Les tarifs en vigueur sont indiqués sur
-                la page Tarifs du site the-sheep.fr.
+                The user may stop using the Service at any time and request the deletion of their data at <Mail />. The
+                Publisher may suspend or withdraw access in case of breach of these terms, security risk, or at the end of
+                the relationship with the user. When access ends, the user&apos;s connections are deleted.
               </p>
+            </Section>
 
-              <h3 className="mt-6 text-lg font-medium text-gray-800">
-                Facturation
-              </h3>
+            <Section title="10. Intellectual property">
               <p>
-                La facturation s&apos;effectue de manière mensuelle ou
-                annuelle, selon le choix de l&apos;Utilisateur. En cas de
-                facturation annuelle, le montant total est prélevé en une
-                seule fois au début de la période d&apos;abonnement.
+                The Service, its code, texts, name and logo belong to the Publisher. The user receives a personal,
+                non-exclusive and non-transferable right to use it for the duration of their access.
               </p>
+            </Section>
 
-              <h3 className="mt-6 text-lg font-medium text-gray-800">
-                Moyens de paiement
-              </h3>
+            <Section title="11. Changes to these terms">
               <p>
-                Les moyens de paiement acceptés sont : carte bancaire (Visa,
-                Mastercard, American Express) et prélèvement SEPA. Le
-                paiement est sécurisé par notre prestataire de paiement
-                certifié PCI-DSS.
+                The Publisher may change these terms; the last update date is shown at the top. Continuing to use the
+                Service after a change means accepting it.
               </p>
+            </Section>
 
-              <h3 className="mt-6 text-lg font-medium text-gray-800">
-                TVA
-              </h3>
+            <Section title="12. Governing law and contact">
               <p>
-                Les tarifs affichés sont indiqués hors taxes (HT). La TVA
-                applicable est ajoutée au moment de la facturation
-                conformément à la réglementation en vigueur.
+                These terms are governed by French law. Failing an amicable settlement, any dispute falls under the courts
+                of Marseille, France. Contact: <Mail />.
               </p>
-            </div>
-          </section>
-
-          {/* 8. Essai gratuit */}
-          <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-              8. Essai gratuit
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
-              <p>
-                The Sheep propose une période d&apos;essai gratuit de 14
-                jours, sans engagement et sans nécessité de renseigner une
-                carte bancaire.
-              </p>
-              <p>
-                L&apos;essai gratuit permet d&apos;accéder à
-                l&apos;ensemble des fonctionnalités du Service. À
-                l&apos;issue de la période d&apos;essai, l&apos;Utilisateur
-                devra souscrire un abonnement payant pour continuer à
-                utiliser le Service. À défaut, l&apos;accès aux
-                fonctionnalités sera suspendu, mais les données seront
-                conservées pendant une durée de 30 jours.
-              </p>
-            </div>
-          </section>
-
-          {/* 9. Durée et résiliation */}
-          <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-              9. Durée et résiliation
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
-              <p>
-                L&apos;Abonnement est souscrit pour une durée indéterminée.
-                L&apos;Utilisateur peut résilier son Abonnement à tout moment
-                depuis les paramètres de son compte ou en contactant le
-                support.
-              </p>
-
-              <h3 className="mt-6 text-lg font-medium text-gray-800">
-                Effet de la résiliation
-              </h3>
-              <p>
-                La résiliation prend effet à la fin de la période de
-                facturation en cours. L&apos;Utilisateur conserve
-                l&apos;accès au Service jusqu&apos;à la fin de cette
-                période. Aucun remboursement au prorata ne sera effectué pour
-                la période restante.
-              </p>
-
-              <h3 className="mt-6 text-lg font-medium text-gray-800">
-                Export des données
-              </h3>
-              <p>
-                Avant la résiliation effective, l&apos;Utilisateur peut
-                exporter l&apos;ensemble de ses données depuis la
-                Plateforme. Après la résiliation, les données seront
-                conservées pendant une durée de 30 jours avant suppression
-                définitive, sauf obligation légale de conservation plus
-                longue.
-              </p>
-
-              <h3 className="mt-6 text-lg font-medium text-gray-800">
-                Résiliation par l&apos;éditeur
-              </h3>
-              <p>
-                Meta-Advertising se réserve le droit de suspendre ou
-                résilier le compte d&apos;un Utilisateur en cas de
-                manquement aux présentes CGU/CGV, après notification
-                préalable et mise en demeure restée sans effet pendant 15
-                jours.
-              </p>
-            </div>
-          </section>
-
-          {/* 10. Propriété intellectuelle */}
-          <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-              10. Propriété intellectuelle
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
-              <p>
-                La Plateforme The Sheep, son architecture, son code source,
-                ses interfaces, ses contenus, sa documentation et ses
-                éléments graphiques sont la propriété exclusive de
-                Meta-Advertising et sont protégés par le droit de la
-                propriété intellectuelle.
-              </p>
-              <p>
-                L&apos;Abonnement confère à l&apos;Utilisateur un droit
-                d&apos;utilisation personnel, non exclusif, non transférable
-                et non cessible du Service, pour la durée de
-                l&apos;Abonnement et dans le cadre strictement défini par
-                les présentes CGU/CGV.
-              </p>
-              <p>
-                L&apos;Utilisateur conserve l&apos;intégralité des droits de
-                propriété intellectuelle sur les contenus qu&apos;il
-                transmet ou crée via la Plateforme.
-              </p>
-            </div>
-          </section>
-
-          {/* 11. Données personnelles */}
-          <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-              11. Données personnelles
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
-              <p>
-                Le traitement des données personnelles dans le cadre de
-                l&apos;utilisation du Service est décrit dans notre{" "}
-                <a
-                  href="/politique-de-confidentialite"
-                  className="text-primary-600 hover:underline"
-                >
-                  Politique de confidentialité
-                </a>
-                , qui fait partie intégrante des présentes CGU/CGV.
-              </p>
-            </div>
-          </section>
-
-          {/* 12. Responsabilité */}
-          <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-              12. Responsabilité
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
-              <h3 className="mt-2 text-lg font-medium text-gray-800">
-                Limitation de responsabilité
-              </h3>
-              <p>
-                Meta-Advertising fournit le Service &laquo; en
-                l&apos;état &raquo;. La responsabilité de Meta-Advertising ne
-                saurait être engagée en cas de :
-              </p>
-              <ul className="ml-6 list-disc space-y-2">
-                <li>
-                  Dysfonctionnement ou indisponibilité temporaire du Service
-                  liés à des opérations de maintenance ou à des événements
-                  indépendants de sa volonté.
-                </li>
-                <li>
-                  Dommages indirects, perte de données, perte de chiffre
-                  d&apos;affaires, perte de clientèle ou de bénéfices
-                  résultant de l&apos;utilisation ou de
-                  l&apos;impossibilité d&apos;utiliser le Service.
-                </li>
-                <li>
-                  Modifications des API Meta ou Google susceptibles
-                  d&apos;affecter le fonctionnement du Service.
-                </li>
-                <li>
-                  Contenu publié ou diffusé par l&apos;Utilisateur via les
-                  campagnes gérées sur la Plateforme.
-                </li>
-              </ul>
-              <p>
-                En tout état de cause, la responsabilité totale de
-                Meta-Advertising au titre du Service est limitée aux montants
-                effectivement payés par l&apos;Utilisateur au cours des
-                douze (12) derniers mois précédant le fait générateur.
-              </p>
-
-              <h3 className="mt-6 text-lg font-medium text-gray-800">
-                Force majeure
-              </h3>
-              <p>
-                Meta-Advertising ne saurait être tenue responsable de tout
-                retard ou inexécution résultant d&apos;un cas de force
-                majeure tel que défini par l&apos;article 1218 du Code
-                civil, incluant notamment : catastrophes naturelles, pannes
-                de réseau internet, défaillances des infrastructures
-                d&apos;hébergement, décisions gouvernementales.
-              </p>
-            </div>
-          </section>
-
-          {/* 13. Modification des conditions */}
-          <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-              13. Modification des conditions
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
-              <p>
-                Meta-Advertising se réserve le droit de modifier les
-                présentes CGU/CGV à tout moment. Les modifications seront
-                notifiées aux Utilisateurs par e-mail et/ou via une
-                notification sur la Plateforme, avec un préavis minimum de
-                30 jours avant leur entrée en vigueur.
-              </p>
-              <p>
-                L&apos;Utilisateur qui n&apos;accepte pas les nouvelles
-                conditions pourra résilier son Abonnement avant la date
-                d&apos;entrée en vigueur des modifications, sans pénalité.
-                L&apos;utilisation continue du Service après la date
-                d&apos;entrée en vigueur vaudra acceptation des nouvelles
-                conditions.
-              </p>
-            </div>
-          </section>
-
-          {/* 14. Droit applicable et litiges */}
-          <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-              14. Droit applicable et litiges
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
-              <p>
-                Les présentes CGU/CGV sont régies par le droit français.
-              </p>
-              <p>
-                En cas de litige relatif à l&apos;interprétation ou à
-                l&apos;exécution des présentes conditions, les parties
-                s&apos;engagent à rechercher une solution amiable. À défaut,
-                l&apos;Utilisateur peut recourir gratuitement à un médiateur
-                de la consommation dans les conditions prévues par les
-                articles L.611-1 et suivants du Code de la consommation.
-              </p>
-              <p>
-                À défaut de résolution amiable ou de médiation, tout litige
-                sera soumis aux tribunaux compétents français.
-              </p>
-            </div>
-          </section>
-
-          {/* 15. Contact */}
-          <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
-              15. Contact
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed">
-              <p>
-                Pour toute question relative aux présentes CGU/CGV ou au
-                Service The Sheep, vous pouvez nous contacter :
-              </p>
-              <p>
-                <span className="font-medium text-gray-800">E-mail :</span>{" "}
-                <a
-                  href="mailto:sebastien@meta-advertising.io"
-                  className="text-primary-600 hover:underline"
-                >
-                  sebastien@meta-advertising.io
-                </a>
-              </p>
-              <p>
-                <span className="font-medium text-gray-800">Site :</span>{" "}
-                <a
-                  href="https://the-sheep.fr"
-                  className="text-primary-600 hover:underline"
-                >
-                  the-sheep.fr
-                </a>
-              </p>
-            </div>
-          </section>
+            </Section>
+          </div>
         </div>
       </main>
       <Footer />

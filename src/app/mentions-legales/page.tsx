@@ -17,7 +17,7 @@ export default function MentionsLegales() {
             Mentions légales
           </h1>
           <p className="mb-12 text-sm text-gray-400">
-            Dernière mise à jour : janvier 2025
+            Dernière mise à jour : 4 décembre 2026
           </p>
 
           {/* Éditeur du site */}
@@ -37,7 +37,8 @@ export default function MentionsLegales() {
               </p>
               <p>
                 <span className="font-medium text-gray-800">Éditeur :</span>{" "}
-                Meta-Advertising
+                Meta-Advertising, SAS, SIREN 909 524 688, 48 Chemin du Roucas
+                Blanc, 13007 Marseille, France
               </p>
               <p>
                 <span className="font-medium text-gray-800">
@@ -69,21 +70,21 @@ export default function MentionsLegales() {
                 <span className="font-medium text-gray-800">
                   Hébergeur :
                 </span>{" "}
-                Vercel Inc.
+                Cloudflare, Inc. (Cloudflare Pages)
               </p>
               <p>
                 <span className="font-medium text-gray-800">Adresse :</span>{" "}
-                440 N Barranca Ave #4133, Covina, CA 91723, États-Unis
+                101 Townsend St, San Francisco, CA 94107, États-Unis
               </p>
               <p>
                 <span className="font-medium text-gray-800">Site :</span>{" "}
                 <a
-                  href="https://vercel.com"
+                  href="https://www.cloudflare.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary-600 hover:underline"
                 >
-                  vercel.com
+                  cloudflare.com
                 </a>
               </p>
             </div>
