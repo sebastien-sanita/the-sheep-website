@@ -259,18 +259,31 @@ export default function PolitiqueDeConfidentialite() {
               Google.
             </p>
             <p>
-              Pour Shopify, un administrateur de la boutique installe l&apos;application The Sheep sur sa boutique et
-              accepte l&apos;accès « lecture des commandes » (read_orders). The Sheep lit alors, en lecture seule, le nom,
-              la devise et le fuseau horaire de la boutique, et pour chaque commande : son numéro, sa date, son statut de
-              paiement et d&apos;expédition, son canal de vente, ses montants (total, sous-total, remises, livraison,
-              taxes, remboursements), le nombre d&apos;articles, les codes de réduction, le rang de la commande pour le
-              client (nouveau ou récurrent) et la source de la dernière visite (référent, page d&apos;arrivée, paramètres
-              UTM). The Sheep ne lit ni le nom, ni l&apos;adresse, ni l&apos;e-mail, ni le téléphone des clients de la
-              boutique, ne modifie rien dans Shopify et ne conserve pas les commandes : elles sont lues à chaque requête
-              et écrites seulement dans vos classeurs. Les jetons Shopify (valables une heure, renouvelés
-              automatiquement) sont chiffrés comme les autres. Quand la boutique désinstalle l&apos;application, la
-              connexion est désactivée aussitôt et ses jetons effacés ; à la demande d&apos;effacement de Shopify
-              (shop/redact), toutes les données de la boutique sont supprimées.
+              Pour Shopify, un administrateur de la boutique installe l&apos;application The Sheep et accepte, sur
+              l&apos;écran d&apos;autorisation de Shopify, les accès qu&apos;elle demande : lecture et écriture sur
+              l&apos;ensemble de l&apos;Admin API (commandes, produits, stocks, clients, réductions, marketing, rapports et
+              analyses, contenu et thèmes de la boutique, expédition, cartes cadeaux, Shopify Payments…). Ces accès
+              servent à l&apos;agence Meta-Advertising à produire les rapports de la boutique et, à la demande de la
+              boutique, à l&apos;aider à la gérer.
+            </p>
+            <p>
+              Aujourd&apos;hui, The Sheep lit seulement, en lecture seule : le nom, la devise et le fuseau horaire de la
+              boutique, et pour chaque commande son numéro, sa date, ses statuts de paiement et d&apos;expédition, son canal
+              de vente, ses montants (total, sous-total, remises, livraison, taxes, remboursements), le nombre
+              d&apos;articles, les codes de réduction, le rang de la commande pour le client (nouveau ou récurrent) et la
+              source de la dernière visite (référent, page d&apos;arrivée, paramètres UTM). Il ne lit pas les
+              coordonnées des clients (nom, adresse, e-mail, téléphone) et ne modifie rien dans la boutique. Toute
+              nouvelle lecture ou modification sera faite uniquement à la demande d&apos;un utilisateur autorisé de la
+              boutique ou de l&apos;agence, et décrite ici avant d&apos;être utilisée. Les coordonnées des clients ne
+              seront lues que si Shopify accorde l&apos;accès aux données clients protégées, et seulement pour les
+              rapports.
+            </p>
+            <p>
+              The Sheep ne conserve pas les données de la boutique : elles sont lues à chaque requête et écrites
+              seulement dans vos classeurs. Les jetons Shopify (valables une heure, renouvelés automatiquement) sont
+              chiffrés comme les autres. Quand la boutique désinstalle l&apos;application, la connexion est désactivée
+              aussitôt et ses jetons effacés ; aux demandes de Shopify (customers/data_request, customers/redact,
+              shop/redact), nous répondons ou effaçons les données concernées.
             </p>
 
             <SubTitle>4.5 Vos planifications et alertes</SubTitle>
@@ -562,16 +575,27 @@ export default function PolitiqueDeConfidentialite() {
                 into your spreadsheets. Their access tokens are encrypted like Google&apos;s.
               </p>
               <p>
-                For Shopify, a store administrator installs The Sheep on the store and grants the &quot;read orders&quot;
-                permission (read_orders). The Sheep then reads, read-only, the store&apos;s name, currency and time zone,
-                and for each order: its number, date, payment and fulfillment status, sales channel, amounts (total,
-                subtotal, discounts, shipping, taxes, refunds), item count, discount codes, the order&apos;s rank for the
-                customer (new or returning) and the source of the last visit (referrer, landing page, UTM parameters). The
-                Sheep does not read store customers&apos; names, addresses, e-mails or phone numbers, changes nothing in
-                Shopify and does not keep orders: they are read for each query and only written into your spreadsheets.
+                For Shopify, a store administrator installs The Sheep and accepts, on Shopify&apos;s consent screen, the
+                permissions it requests: read and write access across the Admin API (orders, products, inventory,
+                customers, discounts, marketing, reports and analytics, online store content and themes, shipping, gift
+                cards, Shopify Payments…). These permissions let the Meta-Advertising agency produce the store&apos;s
+                reports and, at the store&apos;s request, help manage it.
+              </p>
+              <p>
+                Today, The Sheep only reads, read-only: the store&apos;s name, currency and time zone, and for each order
+                its number, date, payment and fulfillment status, sales channel, amounts (total, subtotal, discounts,
+                shipping, taxes, refunds), item count, discount codes, the order&apos;s rank for the customer (new or
+                returning) and the source of the last visit (referrer, landing page, UTM parameters). It does not read
+                customers&apos; contact details (name, address, e-mail, phone) and changes nothing in the store. Any new
+                read or change will only be made at the request of an authorized user of the store or the agency, and
+                described here before it is used. Customers&apos; contact details will only be read if Shopify grants
+                protected customer data access, and only for reports.
+              </p>
+              <p>
+                The Sheep does not keep store data: it is read for each query and only written into your spreadsheets.
                 Shopify tokens (valid for one hour, renewed automatically) are encrypted like the others. When the store
-                uninstalls the app, the connection is disabled at once and its tokens erased; on Shopify&apos;s erasure
-                request (shop/redact), all of the store&apos;s data is deleted.
+                uninstalls the app, the connection is disabled at once and its tokens erased; we answer or erase the
+                data concerned on Shopify&apos;s requests (customers/data_request, customers/redact, shop/redact).
               </p>
 
               <SubTitle>4.5 Your schedules and alerts</SubTitle>
