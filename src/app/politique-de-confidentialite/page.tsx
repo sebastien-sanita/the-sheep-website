@@ -153,7 +153,7 @@ export default function PolitiqueDeConfidentialite() {
       <main className="pb-20 pt-32">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h1 className="mb-4 text-4xl font-bold tracking-tight text-gray-900">Politique de confidentialité</h1>
-          <p className="mb-2 text-sm text-gray-400">Dernière mise à jour : 4 décembre 2026</p>
+          <p className="mb-2 text-sm text-gray-400">Dernière mise à jour : 5 décembre 2026</p>
           <p className="mb-12 text-sm">
             <Link href="/application/" className={linkClass}>
               Application The Sheep
@@ -234,7 +234,7 @@ export default function PolitiqueDeConfidentialite() {
             <p>
               Vous connectez vous-même vos comptes (« connexion par profil ») : un compte Google pour Google Ads et Google
               Analytics, un compte Google « classeurs et e-mails », un profil Facebook pour Meta Ads, Facebook et
-              Instagram, un profil LinkedIn, TikTok ou Pinterest, une clé d&apos;API OpenAI Ads. Pour chaque connexion,
+              Instagram, un profil LinkedIn, TikTok ou Pinterest, une clé d&apos;API OpenAI Ads, une boutique Shopify. Pour chaque connexion,
               nous enregistrons : la plateforme, l&apos;identifiant du compte chez elle, son nom ou son adresse, les
               autorisations accordées, les jetons d&apos;accès et de renouvellement (ou la clé d&apos;API), chiffrés en
               AES-256-GCM, son état et ses dates. Nous ne recevons jamais vos mots de passe.
@@ -257,6 +257,20 @@ export default function PolitiqueDeConfidentialite() {
               lecture seule, la liste des comptes publicitaires ou des pages auxquels votre profil a accès et leurs
               statistiques, pour les écrire dans vos classeurs. Leurs jetons d&apos;accès sont chiffrés comme ceux de
               Google.
+            </p>
+            <p>
+              Pour Shopify, un administrateur de la boutique installe l&apos;application The Sheep sur sa boutique et
+              accepte l&apos;accès « lecture des commandes » (read_orders). The Sheep lit alors, en lecture seule, le nom,
+              la devise et le fuseau horaire de la boutique, et pour chaque commande : son numéro, sa date, son statut de
+              paiement et d&apos;expédition, son canal de vente, ses montants (total, sous-total, remises, livraison,
+              taxes, remboursements), le nombre d&apos;articles, les codes de réduction, le rang de la commande pour le
+              client (nouveau ou récurrent) et la source de la dernière visite (référent, page d&apos;arrivée, paramètres
+              UTM). The Sheep ne lit ni le nom, ni l&apos;adresse, ni l&apos;e-mail, ni le téléphone des clients de la
+              boutique, ne modifie rien dans Shopify et ne conserve pas les commandes : elles sont lues à chaque requête
+              et écrites seulement dans vos classeurs. Les jetons Shopify (valables une heure, renouvelés
+              automatiquement) sont chiffrés comme les autres. Quand la boutique désinstalle l&apos;application, la
+              connexion est désactivée aussitôt et ses jetons effacés ; à la demande d&apos;effacement de Shopify
+              (shop/redact), toutes les données de la boutique sont supprimées.
             </p>
 
             <SubTitle>4.5 Vos planifications et alertes</SubTitle>
@@ -347,7 +361,7 @@ export default function PolitiqueDeConfidentialite() {
                 <a href={PERMISSIONS} className={linkClass}>
                   myaccount.google.com/permissions
                 </a>
-                , et sur la page équivalente des autres plateformes.
+                , et sur la page équivalente des autres plateformes (pour Shopify : désinstallez l&apos;application The Sheep dans l&apos;administration de la boutique, rubrique Applications).
               </li>
               <li>
                 Les données écrites dans vos classeurs vous appartiennent : vous les supprimez comme tout contenu de vos
@@ -372,7 +386,7 @@ export default function PolitiqueDeConfidentialite() {
                 (exécution du module Apps Script et API Google) ;
               </li>
               <li>
-                <Term>les plateformes elles-mêmes</Term> (Google, Meta, LinkedIn, TikTok, Pinterest, OpenAI), lors des
+                <Term>les plateformes elles-mêmes</Term> (Google, Meta, LinkedIn, TikTok, Pinterest, OpenAI, Shopify), lors des
                 appels à leurs API faits avec vos autorisations ;
               </li>
               <li>
@@ -462,7 +476,7 @@ export default function PolitiqueDeConfidentialite() {
           {/* English version */}
           <div id="english" className="scroll-mt-28 border-t border-gray-200 pt-12">
             <h2 className="mb-2 text-3xl font-bold tracking-tight text-gray-900">Privacy policy — English version</h2>
-            <p className="mb-12 text-sm text-gray-400">Last updated: December 4, 2026</p>
+            <p className="mb-12 text-sm text-gray-400">Last updated: December 5, 2026</p>
 
             <Section title="1. Who we are">
               <p>
@@ -527,7 +541,7 @@ export default function PolitiqueDeConfidentialite() {
               <p>
                 You connect your own accounts (&quot;per-profile connections&quot;): a Google account for Google Ads and
                 Google Analytics, a Google &quot;spreadsheets and e-mails&quot; account, a Facebook profile for Meta Ads,
-                Facebook and Instagram, a LinkedIn, TikTok or Pinterest profile, an OpenAI Ads API key. For each
+                Facebook and Instagram, a LinkedIn, TikTok or Pinterest profile, an OpenAI Ads API key, a Shopify store. For each
                 connection we store: the platform, the account&apos;s ID there, its name or address, the permissions
                 granted, the access and refresh tokens (or the API key), encrypted with AES-256-GCM, its status and
                 dates. We never receive your passwords.
@@ -546,6 +560,18 @@ export default function PolitiqueDeConfidentialite() {
                 For Meta (Facebook, Instagram), LinkedIn, TikTok, Pinterest and OpenAI (ChatGPT Ads), The Sheep reads,
                 read-only, the list of ad accounts or pages your profile can access and their statistics, to write them
                 into your spreadsheets. Their access tokens are encrypted like Google&apos;s.
+              </p>
+              <p>
+                For Shopify, a store administrator installs The Sheep on the store and grants the &quot;read orders&quot;
+                permission (read_orders). The Sheep then reads, read-only, the store&apos;s name, currency and time zone,
+                and for each order: its number, date, payment and fulfillment status, sales channel, amounts (total,
+                subtotal, discounts, shipping, taxes, refunds), item count, discount codes, the order&apos;s rank for the
+                customer (new or returning) and the source of the last visit (referrer, landing page, UTM parameters). The
+                Sheep does not read store customers&apos; names, addresses, e-mails or phone numbers, changes nothing in
+                Shopify and does not keep orders: they are read for each query and only written into your spreadsheets.
+                Shopify tokens (valid for one hour, renewed automatically) are encrypted like the others. When the store
+                uninstalls the app, the connection is disabled at once and its tokens erased; on Shopify&apos;s erasure
+                request (shop/redact), all of the store&apos;s data is deleted.
               </p>
 
               <SubTitle>4.5 Your schedules and alerts</SubTitle>
@@ -631,7 +657,7 @@ export default function PolitiqueDeConfidentialite() {
                   <a href={PERMISSIONS} className={linkClass}>
                     myaccount.google.com/permissions
                   </a>
-                  , and on the equivalent page of the other platforms.
+                  , and on the equivalent page of the other platforms (for Shopify: uninstall The Sheep in the store admin, under Apps).
                 </li>
                 <li>
                   The data written into your spreadsheets belongs to you: you delete it like any other content of your
@@ -656,7 +682,7 @@ export default function PolitiqueDeConfidentialite() {
                   and Google APIs);
                 </li>
                 <li>
-                  <Term>the platforms themselves</Term> (Google, Meta, LinkedIn, TikTok, Pinterest, OpenAI), when their
+                  <Term>the platforms themselves</Term> (Google, Meta, LinkedIn, TikTok, Pinterest, OpenAI, Shopify), when their
                   APIs are called with your permissions;
                 </li>
                 <li>
